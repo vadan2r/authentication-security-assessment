@@ -52,11 +52,11 @@ The assessment followed a structured process:
 | cURL | HTTP request inspection and web authentication validation |
 | FTP client | Manual FTP authentication testing |
 | smbclient | SMB authentication and share enumeration |
-| Medusa | Installed and available modules inspected; no authentication tests executed with the tool |
+| Medusa | Controlled FTP authentication validation using a small local wordlist |
 
 ### Testing Approach
 
-Authentication checks used a known lab account with a valid password and controlled invalid-password attempts.
+Authentication checks combined manual validation with a controlled Medusa FTP test using a known lab account and a small local wordlist.
 
 The assessment did not involve password spraying, large-scale brute-force activity, or testing against external systems.
 
@@ -73,6 +73,7 @@ Successful authentication was evaluated separately from authorization to access 
 - An invalid password was rejected (`530 Login incorrect`).
 - The authenticated account accessed its home directory (`/home/msfadmin`).
 - Nmap identified the FTP control and data connections as plaintext.
+- Medusa v2.3 successfully distinguished an invalid password from the valid lab credential using its FTP module.
 
 **Security observation:** Traditional FTP exposes authentication credentials and transferred data to network observers capable of capturing the traffic.
 

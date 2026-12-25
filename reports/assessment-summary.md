@@ -65,8 +65,7 @@ Authenticated enumeration disclosed multiple SMB shares. A session to the `msfad
 ## 4. Assessment Limitations
 
 - Testing was limited to one intentionally vulnerable target.
-- Authentication checks were manual.
-- Medusa was installed and its available modules were inspected, but it was not used to execute authentication tests.
+- Authentication checks combined manual validation and a controlled Medusa v2.3 FTP test using one username and two password candidates.
 - No password spraying or large-scale brute-force testing was performed.
 - SMB file read/write permissions were not assessed.
 - No packet capture or exploitation was performed.

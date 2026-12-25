@@ -84,3 +84,42 @@ The successful login also confirms that the tested account was accepted by the s
 The FTP service accepted the valid lab credentials and rejected the invalid password. The service's own diagnostic output reported plaintext control and data connections.
 
 The primary security concern observed was the lack of transport encryption in the tested FTP connections.
+
+## Automated Authentication Validation — Medusa
+
+Medusa v2.3 was used to perform a controlled FTP authentication
+validation against the Metasploitable2 host (192.168.56.101).
+
+- Module: ftp.mod (version 2.1)
+- Target service: vsftpd 2.3.4 on TCP/21
+- Username tested: msfadmin
+- Password list: local two-entry test wordlist (not included in the repository)
+- Concurrency: one thread
+- Execution option: stop after a valid account is found
+
+### Observed Result
+
+Medusa rejected the invalid credential and subsequently reported
+the valid account with an `ACCOUNT FOUND` / `SUCCESS` result.
+
+The result was consistent with the previous manual FTP authentication
+tests, which had independently confirmed successful and failed logins.
+
+### Analysis
+
+This test demonstrates the use of Medusa's FTP module to validate
+authentication against a known lab account using a small, controlled
+wordlist.
+
+The result confirms credential acceptance by the FTP service. It does
+not demonstrate host compromise, exploitation, or access to resources
+beyond the authenticated FTP session.
+
+### Limitations
+
+- Testing was restricted to the isolated Metasploitable2 lab.
+- Only one username and two password candidates were tested.
+- The wordlist and credential values are intentionally excluded from
+  the public repository.
+- No broader brute-force, password-spraying, or lockout-resilience
+  testing was performed.
